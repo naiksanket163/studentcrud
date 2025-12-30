@@ -1,0 +1,88 @@
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="alert alert-warning mt-5 text-center">
+                {{isInEditMode ? "Update Student" : "Add Student"}}
+            </h1>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-5 mb-5 mb-md-0">
+            <div class="card p-3 mt-3">
+                <div class="form-group">
+                    <label for="fname"><strong>First Name</strong></label>
+                    <input type="text" #fname class="form-control" id="fname">
+                </div>
+
+                <div class="form-group">
+                    <label for="lname"><strong>Last Name</strong></label>
+                    <input type="text" #lname class="form-control" id="lname">
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><strong>Email</strong></label>
+                    <input type="text" #email class="form-control" id="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact"><strong>Contact</strong></label>
+                    <input type="text" #contact class="form-control" id="conatct">
+                </div>
+
+                <div>
+                    <button (click)="onstdAdd()" *ngIf="!isInEditMode" mat-raised-button color="primary" class="btn-block">Add Student</button>
+                    <button (click)="onUpdate()"*ngIf="isInEditMode" mat-raised-button color="warn" class="btn-block">Update Student</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7 mt-3">
+            <div class="table-responsive">
+                <table class="table table-bordered" *ngIf="stdArr.length > 0 ; else nostd">
+                    <thead>
+                        <tr>
+                            <th>Sr NO.</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr  *ngFor="let std of stdArr;let i = index; trackby : trackById">
+                            <td>{{i + 1}}</td>
+                            <td>{{std.fname}} {{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>{{std.contact}}</td>
+                            <td>
+                                <div class="example-button-container">
+                                    <button  (click)="onEdit(std)" mat-mini-fab color="primary">
+                                        <mat-icon><span class="material-symbols-outlined">edit_square</span></mat-icon>
+                                    </button>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="example-button-container">
+                                    <button (click)="onRemove(std.id)" mat-mini-fab color="warn">
+                                        <mat-icon><span class="material-symbols-outlined"> delete</span></mat-icon>
+                                    </button>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ng-template #nostd>
+                    <p class="alert alert-success">No Students !!!</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
